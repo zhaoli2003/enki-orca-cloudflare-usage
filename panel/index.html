@@ -78,7 +78,7 @@
       <div class="p-head-top">
         <div class="p-brand">
           <svg class="cloud-usage-mark" width="22" height="22" aria-hidden="true"><use href="#cloud-usage"/></svg>
-          <h1 class="p-title">enki-orca-cloudflare-usage</h1>
+          <h1 class="p-title">Cloudflare额度</h1>
         </div>
         <button type="button" id="refresh" class="p-btn" title="刷新额度" hidden>
           <svg id="refresh-icon" class="p-btn-ico" width="13" height="13" aria-hidden="true"><use href="#ico-refresh"/></svg>
@@ -99,7 +99,7 @@
             <span>Dashboard</span>
             <svg width="12" height="12" aria-hidden="true"><use href="#ico-external"/></svg>
           </button>
-          <button type="button" id="github-repository" class="p-link p-link-ico">
+          <button type="button" id="github-repository" class="p-link p-link-ico" title="打开 GitHub 仓库" aria-label="打开 GitHub 仓库">
             <span>GitHub</span>
             <svg width="12" height="12" aria-hidden="true"><use href="#ico-external"/></svg>
           </button>
@@ -109,10 +109,6 @@
           </button>
         </span>
       </div>
-      <p id="github-repository-address" class="p-repository-address" hidden>
-        <span id="github-repository-status"></span>
-        <code id="github-repository-url"></code>
-      </p>
     </header>
 
     <div id="message" class="p-toast" role="status" hidden>

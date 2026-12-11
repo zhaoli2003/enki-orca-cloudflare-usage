@@ -280,20 +280,6 @@ button:disabled { cursor: default; opacity: .55; }
   gap: 2px;
   margin-inline-start: auto;
 }
-.p-repository-address {
-  border: 1px solid var(--p-line);
-  border-radius: var(--p-rad-sm);
-  padding: 6px 8px;
-  color: var(--p-fg);
-  background: var(--p-quiet);
-  font-size: 11.5px;
-}
-.p-repository-address code {
-  display: block;
-  overflow-wrap: anywhere;
-  user-select: text;
-}
-
 /* Notice / Toast */
 .p-toast {
   padding: 7px 9px;

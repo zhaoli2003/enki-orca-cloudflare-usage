@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "cloudflare-quota",
   "name": "enki-orca-cloudflare-usage",
-  "version": "0.5.13",
+  "version": "0.5.14",
   "description": "enki-orca-cloudflare-usage 是独立维护的 Orca 社区插件，可查看 Cloudflare 账户用量及 Free 参考。",
   "license": "MIT",
   "engines": {

@@ -6,7 +6,7 @@
 
 需要 Orca 桌面版 1.4.300 或以上、可用的系统密钥库、系统浏览器与 Cloudflare 网络连接。Orca **设置 → 插件**需已启用。本版本已验收的平台为 macOS，浏览器授权在本机完成。
 
-1. 如使用候选包 `enki-orca-cloudflare-usage-v0.5.13.zip`，比对随包提供的 SHA-256 后解压。确认安装路径指向包含 `orca-plugin.json` 的目录。
+1. 如使用候选包 `enki-orca-cloudflare-usage-v0.5.14.zip`，比对随包提供的 SHA-256 后解压。确认安装路径指向包含 `orca-plugin.json` 的目录。
 2. 用解压后的实际绝对路径替换示例路径，运行 `orca plugin install /absolute/path/to/enki-orca-cloudflare-usage --environment local --json`。
 3. 审阅 Orca 返回的来源、版本、执行权限与文件指纹。确认后运行返回的完整 `--approve` 命令。来源或文件变化时，重新审阅新指纹。
 4. 从聊天右侧栏选择 **enki-orca-cloudflare-usage**，或运行 `orca plugin open local.cloudflare-quota --panel quota --environment local --json`。
@@ -38,22 +38,26 @@ OAuth 凭据保存在 Orca 的系统密钥库，阈值和用量缓存存放于�
 
 从干净解压目录以绝对路径依次运行 `orca plugin validate`、`orca plugin inspect`、`orca plugin test` 和 `orca plugin check`，可加 `--json`。离线测试以本机回调、模拟 OAuth 和假 Cloudflare 服务覆盖授权、账户选择、续签、读取、缓存和刷新。可用 320px 宽的面板检查明暗主题下的标题和图标。
 
-## 将来的 GitHub 分发
+## 从 GitHub 安装
 
-仓库使用 `enki-orca-cloudflare-usage`，插件源码位于仓库根目录，版本标签与清单版本保持一致。公开仓库和对应标签可访问后，可通过 `orca plugin install OWNER/enki-orca-cloudflare-usage@v0.5.13 --json` 安装对应版本，其中 `OWNER` 为实际仓库所有者。
+插件源码位于公开仓库根目录，面板的 **GitHub** 按钮会经 Orca 打开该仓库。版本标签与清单版本保持一致。 [zhaoli2003/enki-orca-cloudflare-usage](https://github.com/zhaoli2003/enki-orca-cloudflare-usage)
 
-当前侧栏的 **GitHub** 按钮展开可选取的预定仓库地址。准备正式发布时，在 [panel/panel.mjs](panel/panel.mjs) 的 `GITHUB_REPOSITORY` 中把 `url` 核对为实际可访问的仓库 HTTPS 地址，并将 `published` 设为 `true`，即可通过 Orca 打开仓库页面。
+```sh
+orca plugin install zhaoli2003/enki-orca-cloudflare-usage@v0.5.14 --json
+```
+
+审阅 Orca 返回的来源、版本、执行权限与文件指纹，确认后运行返回的完整 `--approve` 命令。
 
 在仓库根目录从本地版本标签构建候选 ZIP 并生成校验文件：
 
 ```sh
 git archive --format=zip --prefix=enki-orca-cloudflare-usage/ \
-  --output=../enki-orca-cloudflare-usage-v0.5.13.zip v0.5.13 \
+  --output=../enki-orca-cloudflare-usage-v0.5.14.zip v0.5.14 \
   -- LICENSE README.md orca-plugin.json panel src
-(cd .. && shasum -a 256 enki-orca-cloudflare-usage-v0.5.13.zip > enki-orca-cloudflare-usage-v0.5.13.zip.sha256)
+(cd .. && shasum -a 256 enki-orca-cloudflare-usage-v0.5.14.zip > enki-orca-cloudflare-usage-v0.5.14.zip.sha256)
 ```
 
-清单技术 ID `cloudflare-quota` 用于延续安装身份。本地目录安装使用 `local.cloudflare-quota`，沿用已有的连接、缓存和阈值。Git 安装使用 `<所有者>.cloudflare-quota`，拥有独立的存储和密钥，需要重新授权。
+清单技术 ID `cloudflare-quota` 用于延续安装身份。本地目录安装使用 `local.cloudflare-quota`，沿用已有的连接、缓存和阈值。Git 安装使用 `zhaoli2003.cloudflare-quota`，拥有独立的存储和密钥，需要重新授权。已有本地连接可通过本地目录安装升级并保留该连接。
 
 ## 许可证
 

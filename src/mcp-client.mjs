@@ -103,7 +103,7 @@ export function cloudflareMcp(fetcher, token) {
 
   async function initialized(signal) {
     const hello = await request('initialize', {
-      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: APP_NAME, version: '0.5.13' },
+      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: APP_NAME, version: '0.5.14' },
     }, signal)
     if (!SUPPORTED.has(hello.protocolVersion)) throw new ReadError('contract')
     protocol = hello.protocolVersion
