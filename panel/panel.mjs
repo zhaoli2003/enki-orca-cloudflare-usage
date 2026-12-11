@@ -18,6 +18,10 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 const D1_FREE_DB_LIMIT = 10
 const CURRENT_MONTH_TTL_MS = 60_000
 const DAY_MS = 86_400_000
+const GITHUB_REPOSITORY = {
+  url: 'https://github.com/zhaoli2003/enki-orca-cloudflare-usage',
+  published: false,
+}
 
 const host = globalThis.orca
 const find = (id) => document.getElementById(id)
@@ -2663,7 +2667,9 @@ function render() {
   find('account').textContent = accountName
   find('account-wrap').title = config.account || accountName
   find('accountline').hidden = !state.configured
-  find('metadata').hidden = !state.configured
+  find('updated').hidden = !state.configured
+  find('dashboard').hidden = !state.configured
+  find('thresholds-toggle').hidden = !state.configured
 
   const refreshBtn = find('refresh')
   refreshBtn.hidden = !state.configured
@@ -3222,6 +3228,32 @@ find('dashboard').onclick = async () => {
     await host.shell.openExternal('https://dash.cloudflare.com/' + account)
   } catch {
     notice('Orca 未能打开 Cloudflare Dashboard。', 'stale')
+    render()
+  }
+}
+
+const githubButton = find('github-repository')
+const repositoryAddress = find('github-repository-address')
+const githubLabel = GITHUB_REPOSITORY.published ? '打开 GitHub 仓库' : 'GitHub 仓库待发布'
+githubButton.title = `${githubLabel} · ${GITHUB_REPOSITORY.url}`
+githubButton.setAttribute('aria-label', githubButton.title)
+find('github-repository-url').textContent = GITHUB_REPOSITORY.url
+find('github-repository-status').textContent = GITHUB_REPOSITORY.published ? '仓库地址' : '仓库待发布 · 预定地址'
+repositoryAddress.hidden = !GITHUB_REPOSITORY.published
+if (!GITHUB_REPOSITORY.published) {
+  githubButton.setAttribute('aria-controls', repositoryAddress.id)
+  githubButton.setAttribute('aria-expanded', 'false')
+}
+githubButton.onclick = async () => {
+  if (!GITHUB_REPOSITORY.published) {
+    repositoryAddress.hidden = !repositoryAddress.hidden
+    githubButton.setAttribute('aria-expanded', String(!repositoryAddress.hidden))
+    return
+  }
+  try {
+    await host.shell.openExternal(GITHUB_REPOSITORY.url)
+  } catch {
+    notice('Orca 未能打开 GitHub 仓库。', 'stale')
     render()
   }
 }

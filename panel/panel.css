@@ -266,19 +266,33 @@ button:disabled { cursor: default; opacity: .55; }
 
 .p-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 2px 6px;
   font-size: 11.5px;
   color: var(--p-subtle);
   min-width: 0;
 }
-.p-meta > span:first-child {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.p-meta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
 }
-.p-meta-links { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.p-repository-address {
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-rad-sm);
+  padding: 6px 8px;
+  color: var(--p-fg);
+  background: var(--p-quiet);
+  font-size: 11.5px;
+}
+.p-repository-address code {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
 
 /* Notice / Toast */
 .p-toast {

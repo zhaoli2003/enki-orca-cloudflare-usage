@@ -103,7 +103,7 @@ export function cloudflareMcp(fetcher, token) {
 
   async function initialized(signal) {
     const hello = await request('initialize', {
-      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'ENKI Orca Cloudflare Usage', version: '0.5.11' },
+      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'ENKI Orca Cloudflare Usage', version: '0.5.12' },
     }, signal)
     if (!SUPPORTED.has(hello.protocolVersion)) throw new ReadError('contract')
     protocol = hello.protocolVersion

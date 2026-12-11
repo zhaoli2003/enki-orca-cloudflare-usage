@@ -92,19 +92,27 @@
         </span>
         <button type="button" id="logout" class="p-link">退出登录</button>
       </div>
-      <div class="p-meta" id="metadata" hidden>
-        <span id="updated">更新时间 —</span>
+      <div class="p-meta">
+        <span id="updated" hidden>更新时间 —</span>
         <span class="p-meta-links">
-          <button type="button" id="dashboard" class="p-link p-link-ico">
+          <button type="button" id="dashboard" class="p-link p-link-ico" hidden>
             <span>Dashboard</span>
             <svg width="12" height="12" aria-hidden="true"><use href="#ico-external"/></svg>
           </button>
-          <button type="button" id="thresholds-toggle" class="p-link p-link-ico" title="设置需关注阈值" aria-label="设置需关注阈值" aria-expanded="false" aria-controls="thresholds-sheet">
+          <button type="button" id="github-repository" class="p-link p-link-ico">
+            <span>GitHub</span>
+            <svg width="12" height="12" aria-hidden="true"><use href="#ico-external"/></svg>
+          </button>
+          <button type="button" id="thresholds-toggle" class="p-link p-link-ico" title="设置需关注阈值" aria-label="设置需关注阈值" aria-expanded="false" aria-controls="thresholds-sheet" hidden>
             <svg width="12" height="12" aria-hidden="true"><use href="#ico-sliders"/></svg>
             <span>需关注</span>
           </button>
         </span>
       </div>
+      <p id="github-repository-address" class="p-repository-address" hidden>
+        <span id="github-repository-status"></span>
+        <code id="github-repository-url"></code>
+      </p>
     </header>
 
     <div id="message" class="p-toast" role="status" hidden>
