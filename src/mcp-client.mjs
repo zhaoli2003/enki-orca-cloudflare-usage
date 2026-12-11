@@ -1,4 +1,4 @@
-import { RESOURCE } from './browser-login.mjs'
+import { APP_NAME, RESOURCE } from './browser-login.mjs'
 import { ACCOUNT_ID } from './windows.mjs'
 
 const PROTOCOL = '2025-11-25'
@@ -103,7 +103,7 @@ export function cloudflareMcp(fetcher, token) {
 
   async function initialized(signal) {
     const hello = await request('initialize', {
-      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'ENKI Orca Cloudflare Usage', version: '0.5.12' },
+      protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: APP_NAME, version: '0.5.13' },
     }, signal)
     if (!SUPPORTED.has(hello.protocolVersion)) throw new ReadError('contract')
     protocol = hello.protocolVersion

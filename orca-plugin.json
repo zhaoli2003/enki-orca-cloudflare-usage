@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "execution": "trusted-worker",
   "id": "cloudflare-quota",
-  "name": "ENKI Orca Cloudflare Usage",
-  "version": "0.5.12",
-  "description": "ENKI Orca Cloudflare Usage 是独立维护的 Orca 社区插件，可查看 Cloudflare 账户用量及 Free 参考。",
+  "name": "enki-orca-cloudflare-usage",
+  "version": "0.5.13",
+  "description": "enki-orca-cloudflare-usage 是独立维护的 Orca 社区插件，可查看 Cloudflare 账户用量及 Free 参考。",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.300"
@@ -22,7 +22,7 @@
     "panels": [
       {
         "id": "quota",
-        "title": "ENKI Orca Cloudflare Usage",
+        "title": "enki-orca-cloudflare-usage",
         "icon": {
           "path": "M6.5 19a4.5 4.5 0 0 1-.7-8.95A6.5 6.5 0 0 1 18 8.5a5.25 5.25 0 0 1-.25 10.5Z M8.5 15.5v-2 M12 15.5v-4 M15.5 15.5v-6",
           "viewBox": "0 0 24 24",

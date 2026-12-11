@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 
 export const ORIGIN = 'https://mcp.cloudflare.com'
 export const RESOURCE = ORIGIN + '/mcp'
-const APP_NAME = 'ENKI Orca Cloudflare Usage'
+export const APP_NAME = 'enki-orca-cloudflare-usage'
 const CALLBACK = '/oauth/cloudflare/callback'
 const LOOPBACK = '127.0.0.1'
 const WAIT_MS = 180_000
