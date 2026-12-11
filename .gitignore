@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+.orca/
+artifacts/
+node_modules/
+storage.json
+secrets.json
+*.zip
+*.zip.sha256
